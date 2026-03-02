@@ -6,11 +6,11 @@ app = Flask(__name__)
 def home():
     return render_template('index.html')
 
-@app.route('/register',methods=['GET'])
+@app.route('/register',methods=['POST'])
 def register():
-    name=request.args.get('name')
-    number=request.args.get('number')
-    email=number=request.args.get('email')
+    name=request.form['name']
+    number=request.form['number']
+    email=request.form['email']
     return render_template('register.html',name=name,number=number,email=email)
 
 #dynamic url
