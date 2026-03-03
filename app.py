@@ -1,6 +1,7 @@
 from flask import Flask, render_template,request
-
+import os
 app = Flask(__name__)
+app.config['UPLOAD_PATH']='static/images'
 
 @app.route('/home')
 def home():
@@ -24,6 +25,11 @@ def home1(name):
 def home2(num1):
     return render_template('about.html',n1=num1)
 
+@app.route('/upload',methods=['POST'])
+def upload():
+    file=request.files['file']
+    file.save(os.path.join(app.config['UPLOAD_PATH'],file.filename))
+    return 'upload sucessfully'
 
 if __name__ == "__main__":
     app.run(debug=True)
