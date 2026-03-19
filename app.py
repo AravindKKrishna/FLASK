@@ -1,35 +1,85 @@
-from flask import Flask, render_template,request
-import os
+from flask import Flask,render_template,request
+
 app = Flask(__name__)
-app.config['UPLOAD_PATH']='static/images'
 
-@app.route('/home')
-def home():
-    return render_template('index.html')
+#day - 1
+# #normal routing
+# @app.route('/')
+# def home1():
+#     return "Hello Aravind, welcome to Flask!"
+# @app.route('/about')
+# def about():
+#     return "This is my about"
+# #dynamic routing
+# @app.route('/user/<name>')
+# def user(name):
+#     return"hello "+str(name)
+# @app.route('/')
+# def home():
+#     return "Welcome to my Flask Data Science journey!"
 
-@app.route('/register',methods=['POST'])
-def register():
-    name=request.form['name']
-    number=request.form['number']
-    email=request.form['email']
-    return render_template('register.html',name=name,number=number,email=email)
+# # College route
+# @app.route('/college')
+# def college():
+#     return "College of Engineering, Pathanapuram"
 
-#dynamic url
-@app.route('/<name>')
-def home1(name):
-    return render_template('about.html',n1=name)
+# # Goal route
+# @app.route('/goal')
+# def goal():
+#     return "My goal is to become a Data Scientist / ML Engineer"
+
+# @app.route('/square/<int:number>')
+# def square(number):
+#     return f"Square is {number * number}"
 
 
-#
-@app.route('/<int:num1>')
-def home2(num1):
-    return render_template('about.html',n1=num1)
+#day - 2
+# from flask import Flask, render_template
 
-@app.route('/upload',methods=['POST'])
-def upload():
-    file=request.files['file']
-    file.save(os.path.join(app.config['UPLOAD_PATH'],file.filename))
-    return 'upload sucessfully'
+# app = Flask(__name__)
 
+# @app.route('/')
+# def home():
+#     return render_template('index.html')
+
+#dyanmic Data
+# @app.route('/')
+# def home():
+#     return render_template('index.html',name="Aravind",role="AI Engineer")
+
+# @app.route('/profile')
+# def profile():
+#     return render_template('profile.html',val="this is so good hehe")
+
+# if __name__ == "__main__":
+#     app.run(debug=True)
+
+
+#day 3
+
+
+# @app.route('/')
+# def home():
+#     return render_template('form.html')
+
+# @app.route('/result',methods=['POST'])
+# def result():
+#     num=int(request.form['number'])
+#     square=num*num
+#     return f"square is{square}"
+# if __name__ == "__main__":
+#     app.run(debug=True)
+
+@app.route('/hi')
+def home2():
+    return render_template('form2.html')
+
+@app.route('/show',methods=['POST'])
+def show():
+    num=int(request.form['number1'])
+    if num%2==0:
+        return "even"
+    else:
+        return"odd"
 if __name__ == "__main__":
     app.run(debug=True)
