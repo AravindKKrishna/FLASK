@@ -4,7 +4,6 @@ import numpy as np
 
 app = Flask(__name__)
 
-# Load model
 model = pickle.load(open('model.pkl', 'rb'))
 
 @app.route('/')
@@ -15,10 +14,11 @@ def home():
 def predict():
     try:
         num = float(request.form['number'])
+        prediction = model.predict([[num]])
+        result = prediction[0]
+        return render_template('predict.html', prediction=result)
     except:
-        return "Invalid input"
-    prediction = model.predict([[num]])
-    return f"Prediction  value  is {prediction[0]}"
+        return render_template('predict.html', prediction="Invalid input")
 
 if __name__ == "__main__":
     app.run(debug=True)
