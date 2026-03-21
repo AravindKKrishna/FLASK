@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, request, jsonify
 import pickle
 import numpy as np
 
@@ -8,17 +8,33 @@ model = pickle.load(open('model.pkl', 'rb'))
 
 @app.route('/')
 def home():
-    return render_template('predict.html')
+    return "ML API is running 🚀"
 
 @app.route('/predict', methods=['POST'])
 def predict():
     try:
-        num = float(request.form['number'])
-        prediction = model.predict([[num]])
-        result = prediction[0]
-        return render_template('predict.html', prediction=result)
-    except:
-        return render_template('predict.html', prediction="Invalid input")
+        data = request.get_json()
+
+        area = float(data['area'])
+        bedrooms = float(data['bedrooms'])
+        age = float(data['age'])
+
+        features = np.array([[area, bedrooms, age]])
+
+        prediction = model.predict(features)
+        result = round(prediction[0], 2)
+
+        return jsonify({
+            "area": area,
+            "bedrooms": bedrooms,
+            "age": age,
+            "predicted_price": result
+        })
+    
+        
+    except Exception as e:
+        return jsonify({"error": str(e)})
+    
 
 if __name__ == "__main__":
-    app.run(debug=True)
+     app.run(debug=True)
